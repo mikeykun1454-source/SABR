@@ -1165,10 +1165,10 @@
     /* Floating Top Verse Notification Toast */
     .verse-notif-wrap {
       position: fixed;
-      top: calc(10px + env(safe-area-inset-top));
+      top: calc(var(--header-h) + env(safe-area-inset-top) + 10px);
       left: 50%;
       transform: translateX(-50%);
-      z-index: 110;
+      z-index: 60;
       width: min(520px, calc(100vw - 24px));
       pointer-events: none;
     }
@@ -4003,7 +4003,6 @@
               <button type="button" class="btn btn-primary btn-sm" id="exportJsonBtn">${ICONS.download}<span>${t('exportJson')}</span></button>
               <button type="button" class="btn btn-outline btn-sm" id="importJsonBtn">${ICONS.upload}<span>${t('importJson')}</span></button>
             </div>
-            <button type="button" class="btn btn-gold btn-sm btn-full" id="downloadHtmlBtn" style="margin-top:4px;">${ICONS.download}<span>${t('downloadHtml')}</span></button>
           </div>
 
           <div class="card stack-sm">
@@ -4014,9 +4013,9 @@
           </div>
 
           <div class="disclaimer-bar">
-            <strong style="color:var(--text);">SABR · Offline Single-File Edition</strong><br/>
+            <strong style="color:var(--text);">SABR · Islamic Habit Tracker</strong><br/>
             ${t('journalPrivacy')}<br/>
-            ${lang === 'bn' ? 'কোনো অ্যানালিটিক্স, ট্র্যাকিং বা ক্লাউড সার্ভার নেই — আপনার সব তথ্য আপনার ডিভাইসেই থাকে।' : 'No analytics, no tracking, no cloud database — all data stays strictly on your device.'}
+            ${lang === 'bn' ? 'কোনো অ্যাকাউন্ট, ট্র্যাকিং বা ক্লাউড সার্ভার নেই — আপনার সব তথ্য শুধু আপনার ফোনেই নিরাপদ থাকে।' : 'No accounts, no tracking, no cloud database — your data stays privately on your device.'}
           </div>
         </section>
       `;
@@ -4431,8 +4430,8 @@
                 ? '<li>Safari ব্রাউজারে নিচের <strong>Share</strong> বাটনে ট্যাপ করুন।</li><li>স্ক্রল করে <strong>Add to Home Screen</strong> নির্বাচন করুন।</li><li>উপরে <strong>Add</strong> ট্যাপ করুন — অ্যাপটি হোম স্ক্রিনে চলে আসবে।</li>'
                 : '<li>Tap the <strong>Share</strong> button in Safari.</li><li>Scroll down and tap <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong> to install SABR.</li>')
             : (lang === 'bn'
-                ? '<li>অ্যাপটি GitHub Pages লিংকে <strong>Chrome</strong> দিয়ে খুলুন।</li><li>উপরের ডানদিকের <strong>⋮</strong> মেনুতে ট্যাপ করুন।</li><li><strong>Add to Home screen</strong> বা <strong>Install app</strong> ট্যাপ করুন।</li><li>আসল <strong>.apk</strong> ফাইল চাইলে আপনার GitHub Pages লিংকটি <strong>pwabuilder.com</strong>-এ পেস্ট করে ফ্রিতে APK ডাউনলোড করুন।</li>'
-                : '<li>Open your GitHub Pages link in <strong>Android Chrome</strong>.</li><li>Tap the top-right <strong>⋮</strong> menu.</li><li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>For a standalone <strong>.apk</strong>, paste your GitHub Pages URL into <strong>pwabuilder.com</strong> to package it for free.</li>')
+                ? '<li>অ্যাপটি <strong>Chrome</strong> ব্রাউজারে খুলুন।</li><li>উপরের ডানদিকের <strong>⋮</strong> মেনুতে ট্যাপ করুন।</li><li><strong>Install app</strong> বা <strong>Add to Home screen</strong> ট্যাপ করুন।</li><li>অ্যাপটি আপনার ফোনের হোম স্ক্রিনে চলে আসবে এবং অফলাইনেও চলবে।</li>'
+                : '<li>Open this app in <strong>Android Chrome</strong>.</li><li>Tap the top-right <strong>⋮</strong> menu.</li><li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>SABR will appear on your home screen and work offline.</li>')
           }
         </ol>
         <button type="button" class="btn btn-primary btn-full" id="closeInstallGuide">${lang === 'bn' ? 'ঠিক আছে' : 'Got it'}</button>
