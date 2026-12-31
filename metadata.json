@@ -1,0 +1,6 @@
+{
+  "name": "SABR",
+  "description": "Offline-first Islamic habit tracker and self-discipline app with timestamp-accurate timers, authentic Quran, Hadith, Dua, Emergency Mode, Tasbih, routine checklist, statistics, and personal journal in Bengali and English.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
